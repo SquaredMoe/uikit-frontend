@@ -31,13 +31,8 @@ export default function (prev, next, dir, { center, easing, list }) {
             const timing = linear ? 'linear' : easing;
             duration -= Math.round(duration * clamp(percent, -1, 1));
 
-            // Force previous transition to be canceled in Safari
-            css(list, 'transitionProperty', 'none');
-
+            this.cancel();
             this.translate(percent);
-
-            // Reset the forced transition property
-            css(list, 'transitionProperty', '');
 
             percent = prev ? percent : clamp(percent, 0, 1);
             triggerUpdate(this.getItemIn(), 'itemin', { percent, duration, timing, dir });
@@ -60,7 +55,14 @@ export default function (prev, next, dir, { center, easing, list }) {
         },
 
         cancel() {
-            return Transition.cancel(list);
+            const promise = Transition.cancel(list);
+
+            // Force the transition to be canceled in Safari
+            css(list, 'transitionProperty', 'none');
+            list.offsetHeight; // force reflow
+            css(list, 'transitionProperty', '');
+
+            return promise;
         },
 
         reset() {
