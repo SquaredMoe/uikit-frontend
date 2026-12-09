@@ -1,5 +1,12 @@
 # Changelog
 
+## WIP
+
+### Fixed
+
+- Fix swiping during a slide transition scrolling the page on iOS in Slider and Slideshow components
+- Fix slides not stopping when touched during a slide transition in Safari in Slider component
+
 ## 3.25.32 (December 7, 2026)
 
 ### Fixed
