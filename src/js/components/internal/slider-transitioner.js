@@ -69,8 +69,7 @@ export default function (prev, next, dir, { center, easing, list }) {
             css(list, 'transform', '');
         },
 
-        async forward(duration, percent = this.percent()) {
-            await this.cancel();
+        forward(duration, percent = this.percent()) {
             return this.show(duration, percent, true);
         },
 
